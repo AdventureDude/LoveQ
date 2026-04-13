@@ -1,0 +1,364 @@
+{
+  "users": [
+    {
+      "email": "adventrdude@gmail.com",
+      "username": "Tony",
+      "role": "Admin",
+      "passwordHash": "$2a$11$dummyHashForDevelopment"
+    },
+    {
+      "email": "sarah.miller@email.com",
+      "username": "SarahM",
+      "role": "Standard",
+      "birthday": "1992-06-15"
+    },
+    {
+      "email": "mike.thompson@email.com",
+      "username": "MikeT",
+      "role": "Standard",
+      "birthday": "1988-03-22"
+    },
+    {
+      "email": "bob.host@email.com",
+      "username": "BobTheHost",
+      "role": "Standard"
+    },
+    {
+      "email": "lisa.performer@email.com",
+      "username": "LisaP",
+      "role": "Standard",
+      "birthday": "1995-11-08"
+    }
+  ],
+  "venues": [
+    {
+      "name": "Oakley Pub & Grill",
+      "type": "Bar",
+      "address": "3020 Madison Rd",
+      "city": "Cincinnati",
+      "state": "OH",
+      "zipCode": "45209",
+      "phoneNumber": "(513) 321-1000",
+      "latitude": 39.1454,
+      "longitude": -84.4308,
+      "socials": {
+        "facebook": "OakleyPubGrill",
+        "instagram": "@oakleypub",
+        "website": "https://oakleypub.com"
+      }
+    },
+    {
+      "name": "Molly Malone's Irish Pub",
+      "type": "Bar",
+      "address": "112 E 6th St",
+      "city": "Cincinnati",
+      "state": "OH",
+      "zipCode": "45202",
+      "phoneNumber": "(513) 421-6258",
+      "latitude": 39.1015,
+      "longitude": -84.5124,
+      "socials": {
+        "facebook": "MollyMalonesCincy",
+        "instagram": "@mollymalonescinci",
+        "website": "https://mollymalonespub.com"
+      }
+    },
+    {
+      "name": "The Mainstrasse Pub",
+      "type": "Bar",
+      "address": "639 Main St",
+      "city": "Covington",
+      "state": "KY",
+      "zipCode": "41011",
+      "phoneNumber": "(859) 491-6167",
+      "latitude": 39.0839,
+      "longitude": -84.5085,
+      "socials": {
+        "facebook": "MainstrassePub",
+        "website": "https://mainstrassepub.com"
+      }
+    },
+    {
+      "name": "Hofbräuhaus Newport",
+      "type": "Restaurant",
+      "address": "200 E 3rd St",
+      "city": "Newport",
+      "state": "KY",
+      "zipCode": "41071",
+      "phoneNumber": "(859) 491-7200",
+      "latitude": 39.0914,
+      "longitude": -84.4930,
+      "socials": {
+        "facebook": "HofbrauhausNewport",
+        "instagram": "@hofbrauhausnewport",
+        "website": "https://hofbrauhausnewport.com"
+      }
+    },
+    {
+      "name": "The Comet",
+      "type": "Bar",
+      "address": "4579 Hamilton Ave",
+      "city": "Cincinnati",
+      "state": "OH",
+      "zipCode": "45223",
+      "phoneNumber": "(513) 541-8900",
+      "latitude": 39.1105,
+      "longitude": -84.5198,
+      "socials": {
+        "facebook": "TheCometCincy",
+        "instagram": "@thecometcincy"
+      }
+    },
+    {
+      "name": "The Vogue",
+      "type": "Theater",
+      "address": "6259 N College Ave",
+      "city": "Indianapolis",
+      "state": "IN",
+      "zipCode": "46220",
+      "phoneNumber": "(317) 259-7029",
+      "latitude": 39.8733,
+      "longitude": -86.1547,
+      "socials": {
+        "facebook": "TheVogueIndy",
+        "instagram": "@thevogueindy",
+        "website": "https://thevogue.com"
+      }
+    }
+  ],
+  "hosts": [
+    {
+      "userEmail": "bob.host@email.com",
+      "displayName": "Bob The KJ",
+      "bio": "Professional karaoke host for 10+ years. Let's have some fun!",
+      "venmoHandle": "@BobTheKJ",
+      "paypalLink": "paypal.me/BobTheKJ"
+    },
+    {
+      "userEmail": "adventrdude@gmail.com",
+      "displayName": "Tony's Karaoke",
+      "bio": "Bringing the party to Cincinnati!",
+      "venmoHandle": "@TonyKaraoke",
+      "cashAppHandle": "$TonyKaraoke"
+    }
+  ],
+  "artists": [
+    {
+      "userEmail": "sarah.miller@email.com",
+      "firstName": "Sarah",
+      "lastName": "Miller",
+      "stageName": "Sarah M"
+    },
+    {
+      "userEmail": "mike.thompson@email.com",
+      "firstName": "Mike",
+      "lastName": "Thompson"
+    },
+    {
+      "userEmail": "lisa.performer@email.com",
+      "firstName": "Lisa",
+      "lastName": "Peterson",
+      "stageName": "Lisa P"
+    },
+    {
+      "firstName": "John",
+      "lastName": "Stevens",
+      "addedByEmail": "bob.host@email.com"
+    },
+    {
+      "firstName": "Amy",
+      "lastName": "Liu",
+      "addedByEmail": "bob.host@email.com"
+    },
+    {
+      "firstName": "Tom",
+      "lastName": "Wilson",
+      "stageName": "Tommy W",
+      "addedByEmail": "adventrdude@gmail.com"
+    },
+    {
+      "firstName": "Emily",
+      "lastName": "Rodriguez",
+      "addedByEmail": "adventrdude@gmail.com"
+    },
+    {
+      "firstName": "David",
+      "lastName": "Chen",
+      "stageName": "Dave C",
+      "addedByEmail": "bob.host@email.com"
+    },
+    {
+      "firstName": "Rachel",
+      "lastName": "Johnson",
+      "addedByEmail": "adventrdude@gmail.com"
+    },
+    {
+      "firstName": "Marcus",
+      "lastName": "Brown",
+      "stageName": "Marc B",
+      "addedByEmail": "bob.host@email.com"
+    },
+    {
+      "firstName": "Jessica",
+      "lastName": "Taylor",
+      "addedByEmail": "adventrdude@gmail.com"
+    },
+    {
+      "firstName": "Kevin",
+      "lastName": "Martinez",
+      "addedByEmail": "bob.host@email.com"
+    },
+    {
+      "firstName": "Nicole",
+      "lastName": "Anderson",
+      "stageName": "Nicki A",
+      "addedByEmail": "adventrdude@gmail.com"
+    },
+    {
+      "firstName": "Brandon",
+      "lastName": "White",
+      "addedByEmail": "bob.host@email.com"
+    },
+    {
+      "firstName": "Melissa",
+      "lastName": "Garcia",
+      "addedByEmail": "adventrdude@gmail.com"
+    }
+  ],
+  "events": [
+    {
+      "name": "Friday Night Karaoke",
+      "description": "Weekly Friday night karaoke party!",
+      "venueName": "Oakley Pub & Grill",
+      "hostDisplayName": "Bob The KJ",
+      "eventDate": "2025-01-24",
+      "startTime": "20:00",
+      "endTime": "02:00",
+      "eventType": "Karaoke"
+    },
+    {
+      "name": "Tuesday Open Mic",
+      "description": "Open mic night - karaoke, live music, poetry, and more!",
+      "venueName": "Molly Malone's Irish Pub",
+      "hostDisplayName": "Tony's Karaoke",
+      "eventDate": "2025-01-21",
+      "startTime": "19:00",
+      "endTime": "23:00",
+      "eventType": "OpenMic"
+    },
+    {
+      "name": "Saturday Night Karaoke",
+      "description": "The biggest party of the week!",
+      "venueName": "Hofbräuhaus Newport",
+      "hostDisplayName": "Bob The KJ",
+      "eventDate": "2025-01-25",
+      "startTime": "21:00",
+      "eventType": "Karaoke"
+    },
+    {
+      "name": "Wednesday Karaoke",
+      "description": "Midweek music fun",
+      "venueName": "The Comet",
+      "hostDisplayName": "Tony's Karaoke",
+      "eventDate": "2025-01-22",
+      "startTime": "20:00",
+      "eventType": "Karaoke"
+    },
+    {
+      "name": "Friday Karaoke Night",
+      "description": "Start your weekend right!",
+      "venueName": "The Mainstrasse Pub",
+      "hostDisplayName": "Bob The KJ",
+      "eventDate": "2025-01-31",
+      "startTime": "20:30",
+      "eventType": "Karaoke"
+    }
+  ],
+  "performances": [
+    {
+      "artistFirstName": "Sarah",
+      "artistLastName": "Miller",
+      "title": "Rolling in the Deep",
+      "originalArtist": "Adele",
+      "type": "KaraokeSong",
+      "keyModifier": 0,
+      "tempoModifier": 0
+    },
+    {
+      "artistFirstName": "Mike",
+      "artistLastName": "Thompson",
+      "title": "Wonderwall",
+      "originalArtist": "Oasis",
+      "type": "KaraokeSong"
+    },
+    {
+      "artistFirstName": "Lisa",
+      "artistLastName": "Peterson",
+      "title": "Valerie",
+      "originalArtist": "Amy Winehouse",
+      "type": "KaraokeSong",
+      "keyModifier": -2
+    },
+    {
+      "artistFirstName": "John",
+      "artistLastName": "Stevens",
+      "title": "Sweet Caroline",
+      "originalArtist": "Neil Diamond",
+      "type": "KaraokeSong"
+    },
+    {
+      "artistFirstName": "Amy",
+      "artistLastName": "Liu",
+      "title": "Don't Stop Believin'",
+      "originalArtist": "Journey",
+      "type": "KaraokeSong"
+    },
+    {
+      "artistFirstName": "Tom",
+      "artistLastName": "Wilson",
+      "title": "Livin' on a Prayer",
+      "originalArtist": "Bon Jovi",
+      "type": "KaraokeSong"
+    },
+    {
+      "artistFirstName": "Emily",
+      "artistLastName": "Rodriguez",
+      "title": "Shallow",
+      "originalArtist": "Lady Gaga & Bradley Cooper",
+      "type": "KaraokeSong"
+    },
+    {
+      "artistFirstName": "David",
+      "artistLastName": "Chen",
+      "title": "September",
+      "originalArtist": "Earth, Wind & Fire",
+      "type": "KaraokeSong"
+    }
+  ],
+  "preselectedKudos": [
+    {
+      "message": "Great job!",
+      "emoji": "🎤"
+    },
+    {
+      "message": "Amazing!",
+      "emoji": "✨"
+    },
+    {
+      "message": "Loved it!",
+      "emoji": "❤️"
+    },
+    {
+      "message": "Encore!",
+      "emoji": "👏"
+    },
+    {
+      "message": "Fire!",
+      "emoji": "🔥"
+    },
+    {
+      "message": "Beautiful voice!",
+      "emoji": "🎵"
+    }
+  ]
+}

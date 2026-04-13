@@ -1,0 +1,6 @@
+@RockQ.Api_HostAddress = http://localhost:5286
+
+GET {{RockQ.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

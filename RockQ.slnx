@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RockQ.AppHost/RockQ.AppHost.csproj" />
+  <Project Path="RockQ.Seeder/RockQ.Seeder.csproj" />
+  <Project Path="RockQ.ServiceDefaults/RockQ.ServiceDefaults.csproj" />
+  <Project Path="RockQ.Shared/RockQ.Shared.csproj" />
+  <Project Path="RockQ/RockQ.csproj" />
+</Solution>

@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pagemodels="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.LoginPage"
+             x:DataType="pagemodels:LoginPageModel"
+             Shell.NavBarIsVisible="False"
+             Title="Login">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="40,80" Spacing="20" VerticalOptions="Center">
+            
+            <!-- App Logo/Title -->
+            <Label Text="🎸 LoveQ"
+                   FontSize="48"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Primary}"
+                   Margin="0,0,0,40" />
+
+            <!-- Welcome Text -->
+            <Label Text="Welcome Back!"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Gray900}"
+                   Margin="0,0,0,20" />
+
+            <!-- Username Entry -->
+            <Border Padding="15,10"
+                    BackgroundColor="{StaticResource Gray100}"
+                    Stroke="{StaticResource Gray300}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8">
+                <Entry Placeholder="Username"
+                       Text="{Binding Username}"
+                       ReturnType="Next"
+                       ClearButtonVisibility="WhileEditing"
+                       BackgroundColor="Transparent" />
+            </Border>
+
+            <!-- Password Entry -->
+            <Border Padding="15,10"
+                    BackgroundColor="{StaticResource Gray100}"
+                    Stroke="{StaticResource Gray300}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8">
+                <Entry Placeholder="Password (optional)"
+                       Text="{Binding Password}"
+                       IsPassword="True"
+                       ReturnType="Done"
+                       ReturnCommand="{Binding LoginCommand}"
+                       ClearButtonVisibility="WhileEditing"
+                       BackgroundColor="Transparent" />
+            </Border>
+
+            <!-- Remember Me Checkbox -->
+            <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
+                <CheckBox IsChecked="{Binding RememberMe}"
+                          Color="{StaticResource Primary}"
+                          VerticalOptions="Center" />
+                <Label Text="Remember my login"
+                       FontSize="14"
+                       TextColor="{StaticResource Gray600}"          
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- Error Message -->
+            <!-- Error Message — tap to copy -->
+            <Label Text="{Binding ErrorMessage}"
+                   TextColor="{StaticResource Danger}"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringNotNullOrEmptyConverter}}"
+                   Margin="0,5,0,10">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnErrorLabelTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <!-- Login Button -->
+            <Button Text="Login"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    Padding="0,15"
+                    CornerRadius="8"
+                    Margin="0,10,0,0" />
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="{StaticResource Primary}"
+                             Margin="0,10,0,0" />
+
+            <!-- Register Link -->
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="5"
+                                   Margin="0,30,0,0">
+                <Label Text="Don't have an account?"
+                       FontSize="14"
+                       TextColor="{StaticResource Gray600}"
+                       VerticalOptions="Center" />
+                <Button Text="Register"
+                        Command="{Binding RegisterCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Padding="0" />
+            </HorizontalStackLayout>
+
+            <!-- Dev Note -->
+            <Label Text="🔧 Dev Mode: Password not required, credentials auto-saved"
+                   FontSize="12"
+                   TextColor="{StaticResource Gray400}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,40,0,0"
+                   IsVisible="True" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

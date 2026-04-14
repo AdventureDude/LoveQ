@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pm="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.AddVenuePage"
+             x:DataType="pm:AddVenuePageModel"
+             Title="{Binding PageTitle}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="Venue Name" FontAttributes="Bold" />
+                <Entry Placeholder="e.g. The Blue Note"
+                       Text="{Binding Name}" />
+
+                <Label Text="Type" FontAttributes="Bold" />
+                <Picker Title="Select type"
+                        ItemsSource="{Binding VenueTypes}"
+                        SelectedItem="{Binding Type}" />
+
+                <Label Text="Address" FontAttributes="Bold" />
+                <Entry Placeholder="Street address"
+                       Text="{Binding Address}" />
+
+                <Label Text="City" FontAttributes="Bold" />
+                <Entry Placeholder="City"
+                       Text="{Binding City}" />
+
+                <Grid ColumnDefinitions="*,140" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="State" FontAttributes="Bold" />
+                        <Entry Placeholder="e.g. TX"
+                               Text="{Binding State}"
+                               MaxLength="2" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Zip Code" FontAttributes="Bold" />
+                        <Entry Placeholder="00000 or 00000-0000"
+                               Text="{Binding ZipCode}"
+                               MaxLength="10" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="Phone Number" FontAttributes="Bold" />
+                <Entry Placeholder="(555) 555-5555"
+                       Text="{Binding PhoneNumber}"
+                       Keyboard="Telephone"
+                       MaxLength="14" />
+
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="Food Available" FontAttributes="Bold" VerticalOptions="Center" />
+                    <Switch IsToggled="{Binding HasFood}" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,4" />
+
+                <Label Text="Social Media" FontAttributes="Bold" FontSize="16"
+                       TextColor="{StaticResource Primary}" />
+
+                <Label Text="Website" FontAttributes="Bold" />
+                <Entry Placeholder="https://yourvenue.com"
+                       Text="{Binding Website}"
+                       Keyboard="Url" />
+
+                <Label Text="Facebook" FontAttributes="Bold" />
+                <Entry Placeholder="facebook.com/yourvenue"
+                       Text="{Binding Facebook}" />
+
+                <Label Text="Instagram" FontAttributes="Bold" />
+                <Entry Placeholder="@yourvenue"
+                       Text="{Binding Instagram}" />
+
+                <Label Text="Twitter / X" FontAttributes="Bold" />
+                <Entry Placeholder="@yourvenue"
+                       Text="{Binding Twitter}" />
+
+                <Label Text="TikTok" FontAttributes="Bold" />
+                <Entry Placeholder="@yourvenue"
+                       Text="{Binding TikTok}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12"
+              Padding="20,12"
+              BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+            <Button Grid.Column="0"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="{StaticResource Gray200}"
+                    TextColor="{StaticResource Gray900}" />
+            <Button Grid.Column="1"
+                    Text="{Binding SaveLabel}"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" />
+        </Grid>
+
+        <ActivityIndicator Grid.RowSpan="2"
+                           IsRunning="{Binding IsSaving}"
+                           IsVisible="{Binding IsSaving}"
+                           Color="{StaticResource Primary}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+    </Grid>
+
+</ContentPage>

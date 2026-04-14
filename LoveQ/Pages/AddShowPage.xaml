@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pm="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.AddShowPage"
+             x:DataType="pm:AddShowPageModel"
+             Title="{Binding PageTitle}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="Show Name" FontAttributes="Bold" />
+                <Entry Placeholder="e.g. Friday Night Karaoke"
+                       Text="{Binding Name}" />
+
+                <Label Text="Event Type" FontAttributes="Bold" />
+                <Picker Title="Select type"
+                        ItemsSource="{Binding EventTypes}"
+                        SelectedItem="{Binding EventType}" />
+
+                <Label Text="Date" FontAttributes="Bold" />
+                <DatePicker Date="{Binding EventDate}"
+                            Format="MMMM d, yyyy" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Start Time" FontAttributes="Bold" />
+                        <TimePicker Time="{Binding StartTime, Mode=TwoWay}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="End Time" FontAttributes="Bold" />
+                        <TimePicker Time="{Binding EndTime, Mode=TwoWay}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="Description" FontAttributes="Bold" />
+                <Editor Placeholder="Optional notes about the show..."
+                        Text="{Binding Description}"
+                        HeightRequest="100"
+                        AutoSize="TextChanges" />
+
+                <Label Text="Avg Song Duration" FontAttributes="Bold" />
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Button Text="-" Command="{Binding DecrementAvgDurationCommand}" WidthRequest="44" />
+                    <Label FontSize="18" VerticalOptions="Center"
+                           MinimumWidthRequest="60" HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding AvgSongDurationMins}" />
+                                <Span Text=" min" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Button Text="+" Command="{Binding IncrementAvgDurationCommand}" WidthRequest="44" />
+                </HorizontalStackLayout>
+
+                <Label Text="Transition Time" FontAttributes="Bold" />
+                <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                    <Button Text="-" Command="{Binding DecrementTransitionCommand}" WidthRequest="44" />
+                    <Label FontSize="18" VerticalOptions="Center"
+                           MinimumWidthRequest="60" HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding TransitionTimeSecs}" />
+                                <Span Text=" sec" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Button Text="+" Command="{Binding IncrementTransitionCommand}" WidthRequest="44" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12"
+              Padding="20,12"
+              BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
+            <Button Grid.Column="0"
+                    Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="{StaticResource Gray200}"
+                    TextColor="{StaticResource Gray900}" />
+            <Button Grid.Column="1"
+                    Text="{Binding SaveLabel}"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" />
+        </Grid>
+
+        <ActivityIndicator Grid.RowSpan="2"
+                           IsRunning="{Binding IsSaving}"
+                           IsVisible="{Binding IsSaving}"
+                           Color="{StaticResource Primary}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+    </Grid>
+
+</ContentPage>

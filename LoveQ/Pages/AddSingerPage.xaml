@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pm="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.AddSingerPage"
+             x:DataType="pm:AddSingerPageModel"
+             Title="Add Singer">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Singer (Artist) -->
+            <Label Text="Singer" FontAttributes="Bold" />
+            <SearchBar Placeholder="Search singer..."
+                       Text="{Binding SingerSearch}"
+                       SearchCommand="{Binding SearchSingersCommand}" />
+            <CollectionView ItemsSource="{Binding FilteredSingers}"
+                            SelectedItem="{Binding SelectedSinger}"
+                            SelectionMode="Single"
+                            HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="pm:SingerOption">
+                        <VerticalStackLayout Padding="8,4" Spacing="1">
+                            <Label Text="{Binding DisplayName}" FontSize="14" />
+                            <Label FontSize="11" TextColor="{StaticResource Gray400}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="&#x2605; " /><Span Text="{Binding StarPerformances}" />
+                                        <Span Text="   &#x1F464; " /><Span Text="{Binding GuestPerformances}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="+ New Singer"
+                    Command="{Binding AddNewSingerCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=DodgerBlue, Dark=CornflowerBlue}"
+                    HorizontalOptions="Start" />
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <!-- Song -->
+            <Label Text="Song Title" FontAttributes="Bold" />
+            <Entry Placeholder="Enter song title"
+                   Text="{Binding SongTitle}" />
+
+            <Label Text="Original Artist" FontAttributes="Bold" />
+            <Entry Placeholder="e.g. Adele, Journey..."
+                   Text="{Binding OriginalArtist}" />
+
+            <Label Text="Key Adjustment" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Button Text="-" Command="{Binding DecrementKeyCommand}" WidthRequest="44" />
+                <Label Text="{Binding KeyModifier}" FontSize="18" VerticalOptions="Center"
+                       MinimumWidthRequest="40" HorizontalTextAlignment="Center" />
+                <Button Text="+" Command="{Binding IncrementKeyCommand}" WidthRequest="44" />
+            </HorizontalStackLayout>
+
+            <Label Text="Tempo Adjustment" FontAttributes="Bold" />
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Button Text="-" Command="{Binding DecrementTempoCommand}" WidthRequest="44" />
+                <Label FontSize="18" VerticalOptions="Center"
+                       MinimumWidthRequest="50" HorizontalTextAlignment="Center">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding TempoModifier}" />
+                            <Span Text="%" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Button Text="+" Command="{Binding IncrementTempoCommand}" WidthRequest="44" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="LightGray" />
+
+            <!-- Submit -->
+            <Button Text="Add to Queue"
+                    Command="{Binding AddToQueueCommand}"
+                    IsEnabled="{Binding CanAdd}"
+                    HeightRequest="50"
+                    Margin="0,8,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

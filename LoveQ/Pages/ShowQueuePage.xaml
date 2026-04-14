@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pm="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.ShowQueuePage"
+             x:DataType="pm:ShowQueuePageModel"
+             Title="Show Queue">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Singer" Command="{Binding AddSingerCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Padding="16">
+
+        <!-- Performances (left) -->
+        <VerticalStackLayout Grid.Column="0" Spacing="8">
+            <Label Text="Performances" FontAttributes="Bold" FontSize="15" />
+            <CollectionView ItemsSource="{Binding Performances}"
+                            EmptyView="No performances yet">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="pm:PerformanceItem">
+                        <Frame Padding="10" Margin="0,3" CornerRadius="8" BorderColor="LightGray">
+                            <Frame.Triggers>
+                                <DataTrigger TargetType="Frame" Binding="{Binding IsCompleted}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="#E8F5E9" />
+                                </DataTrigger>
+                            </Frame.Triggers>
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="4">
+                                <Label Grid.Column="0" Text="{Binding Position}"
+                                       FontSize="16" FontAttributes="Bold"
+                                       TextColor="Gray" VerticalOptions="Center"
+                                       Margin="0,0,6,0" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="13" />
+                                    <Label Text="{Binding ArtistName}" FontSize="12" TextColor="Gray" />
+                                    <Label Text="{Binding OriginalArtist}" FontSize="11" TextColor="DarkGray" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="0" VerticalOptions="Center">
+                                    <Button Text="&#x25B2;"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MovePerformanceUpCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource Primary}"
+                                            FontSize="11" Padding="6,2" HeightRequest="28" />
+                                    <Button Text="&#x25BC;"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MovePerformanceDownCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource Primary}"
+                                            FontSize="11" Padding="6,2" HeightRequest="28" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="3" Text="&#x2713;"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.TogglePerformanceCompleteCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#AAAAAA"
+                                        FontSize="16" Padding="4" VerticalOptions="Center">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding IsCompleted}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="#4CAF50" />
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                                <Button Grid.Column="4" Text="&#x2715;"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemovePerformanceCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="Red"
+                                        Padding="4" VerticalOptions="Center" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <!-- Singers (right) -->
+        <VerticalStackLayout Grid.Column="1" Spacing="8">
+            <Label Text="Singers" FontAttributes="Bold" FontSize="15" />
+            <CollectionView ItemsSource="{Binding QueuedSingers}"
+                            EmptyView="No singers yet — tap + Singer to add">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="pm:QueuedSingerItem">
+                        <Frame Padding="10" Margin="0,3" CornerRadius="8" BorderColor="LightGray">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="4">
+                                <Label Grid.Column="0" Text="{Binding Position}"
+                                       FontSize="16" FontAttributes="Bold"
+                                       TextColor="Gray" VerticalOptions="Center"
+                                       Margin="0,0,6,0" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding SingerName}" FontAttributes="Bold" FontSize="13" />
+                                    <Label Text="{Binding SongTitle}" FontSize="12" TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="0" VerticalOptions="Center">
+                                    <Button Text="&#x25B2;"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveSingerUpCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource Primary}"
+                                            FontSize="11" Padding="6,2" HeightRequest="28" />
+                                    <Button Text="&#x25BC;"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveSingerDownCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource Primary}"
+                                            FontSize="11" Padding="6,2" HeightRequest="28" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="3" Text="&#x2715;"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RemoveSingerCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Transparent"
+                                        TextColor="Red"
+                                        Padding="4" VerticalOptions="Center" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

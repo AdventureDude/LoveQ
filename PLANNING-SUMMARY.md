@@ -1,9 +1,9 @@
-# RockQ - Karaoke Queue Management System
+﻿# LoveQ - Karaoke Queue Management System
 ## Planning Summary & Architecture Document
 
 **Date:** January 2025  
 **Status:** Pre-Development Planning Complete  
-**Next Step:** Create RockQ.Shared and refactor models
+**Next Step:** Create LoveQ.Shared and refactor models
 
 ---
 
@@ -47,7 +47,7 @@ A comprehensive karaoke queue management platform with:
 
 | # | Decision | Choice | Rationale |
 |---|----------|--------|-----------|
-| 1 | Project Structure | RockQ.Api + RockQ.Shared | Clean separation, industry standard |
+| 1 | Project Structure | LoveQ.Api + LoveQ.Shared | Clean separation, industry standard |
 | 2 | Authentication | Google OAuth (adventrdude@gmail.com = admin) | Easier than passwords, trusted |
 | 3 | Real-time Updates | SignalR with polling fallback | Best of both worlds |
 | 4 | Database | LocalDB → SQL Server Express | Easy dev-to-prod path |
@@ -67,11 +67,11 @@ A comprehensive karaoke queue management platform with:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                   RockQ Ecosystem                    │
+│                   LoveQ Ecosystem                    │
 ├─────────────────────────────────────────────────────┤
 │                                                      │
 │  ┌──────────────┐  ┌──────────────┐  ┌───────────┐ │
-│  │  RockQ.Web   │  │ RockQ.StarApp│  │  RockQ    │ │
+│  │  LoveQ.Web   │  │ LoveQ.StarApp│  │  LoveQ    │ │
 │  │  (Admin)     │  │  (MAUI)      │  │ .HostApp  │ │
 │  │  Blazor      │  │  Performers  │  │  (MAUI)   │ │
 │  └──────┬───────┘  └──────┬───────┘  └─────┬─────┘ │
@@ -79,13 +79,13 @@ A comprehensive karaoke queue management platform with:
 │         └─────────────────┼─────────────────┘        │
 │                           │                          │
 │                  ┌────────▼────────┐                 │
-│                  │   RockQ.Api     │                 │
+│                  │   LoveQ.Api     │                 │
 │                  │  (ASP.NET Core) │                 │
 │                  │  Web API        │                 │
 │                  └────────┬────────┘                 │
 │                           │                          │
 │                  ┌────────▼────────┐                 │
-│                  │  RockQ.Shared   │                 │
+│                  │  LoveQ.Shared   │                 │
 │                  │  (Models, DTOs) │                 │
 │                  └────────┬────────┘                 │
 │                           │                          │
@@ -95,7 +95,7 @@ A comprehensive karaoke queue management platform with:
 │                  └─────────────────┘                 │
 │                                                      │
 │  ┌──────────────┐                                   │
-│  │RockQ.Display │  (SignalR real-time updates)     │
+│  │LoveQ.Display │  (SignalR real-time updates)     │
 │  │App (MAUI)    │◄─────────────────────────────────┤
 │  │TV Screens    │                                   │
 │  └──────────────┘                                   │
@@ -940,9 +940,9 @@ Host Reviews
 
 ### Step 1: Database Foundation ✅ NEXT
 
-**Create RockQ.Shared Project:**
+**Create LoveQ.Shared Project:**
 ```
-RockQ.Shared/
+LoveQ.Shared/
   ├── Models/
   │   ├── BaseEntity.cs (NEW)
   │   ├── User.cs (MOVED + UPDATED)
@@ -955,19 +955,19 @@ RockQ.Shared/
   │   ├── PreselectedKudos.cs (NEW)
   │   └── PerformancePhoto.cs (NEW)
   ├── Data/
-  │   ├── RockQDbContext.cs (NEW)
+  │   ├── LoveQDbContext.cs (NEW)
   │   └── SeedDataService.cs (NEW)
-  └── RockQ.Shared.csproj (NEW)
+  └── LoveQ.Shared.csproj (NEW)
 ```
 
 **Tasks:**
-1. Create RockQ.Shared class library (.NET 10)
+1. Create LoveQ.Shared class library (.NET 10)
 2. Create BaseEntity base class
-3. Move all existing models from RockQ/Models to RockQ.Shared/Models
+3. Move all existing models from LoveQ/Models to LoveQ.Shared/Models
 4. Update all models to inherit BaseEntity (where appropriate)
 5. Add new fields to existing models
 6. Create new models (Tip, Kudos, PreselectedKudos, PerformancePhoto)
-7. Add project reference from RockQ → RockQ.Shared
+7. Add project reference from LoveQ → LoveQ.Shared
 
 **EF Core Packages:**
 ```xml
@@ -984,7 +984,7 @@ RockQ.Shared/
 
 ---
 
-### Step 2: Create RockQDbContext
+### Step 2: Create LoveQDbContext
 
 **Entity Configurations:**
 ```csharp
@@ -1030,7 +1030,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 {
     if (!optionsBuilder.IsConfigured)
     {
-        optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=RockQ;Trusted_Connection=true");
+        optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=LoveQ;Trusted_Connection=true");
     }
 }
 
@@ -1160,7 +1160,7 @@ private void UpdateTimestamps()
 ```csharp
 public class SeedDataService
 {
-    private readonly RockQDbContext _context;
+    private readonly LoveQDbContext _context;
     
     public async Task SeedFromJsonAsync(string jsonFilePath)
     {
@@ -1180,11 +1180,11 @@ public class SeedDataService
 
 ---
 
-### Step 4: Create RockQ.Api Project
+### Step 4: Create LoveQ.Api Project
 
 **ASP.NET Core Web API:**
 ```
-RockQ.Api/
+LoveQ.Api/
   ├── Controllers/
   │   ├── ArtistsController.cs
   │   ├── VenuesController.cs
@@ -1504,17 +1504,17 @@ _context.Artists.RemoveRange(inactiveArtists);
 - Git commit: `git commit -m "Planning complete - pre-refactor checkpoint"`
 - Git tag: `git tag v0.1-planning-complete`
 
-### Step 2: Create RockQ.Shared Project
+### Step 2: Create LoveQ.Shared Project
 ```powershell
 # In solution directory
-dotnet new classlib -n RockQ.Shared -f net10.0
-dotnet sln add RockQ.Shared/RockQ.Shared.csproj
+dotnet new classlib -n LoveQ.Shared -f net10.0
+dotnet sln add LoveQ.Shared/LoveQ.Shared.csproj
 ```
 
 ### Step 3: Create BaseEntity
 ```csharp
-// RockQ.Shared/Models/BaseEntity.cs
-namespace RockQ.Shared.Models;
+// LoveQ.Shared/Models/BaseEntity.cs
+namespace LoveQ.Shared.Models;
 
 public abstract class BaseEntity
 {
@@ -1525,27 +1525,27 @@ public abstract class BaseEntity
 ```
 
 ### Step 4: Move & Update Models
-- Move all .cs files from `RockQ/Models` to `RockQ.Shared/Models`
-- Update namespaces to `RockQ.Shared.Models`
+- Move all .cs files from `LoveQ/Models` to `LoveQ.Shared/Models`
+- Update namespaces to `LoveQ.Shared.Models`
 - Update existing models to inherit BaseEntity
 - Add new properties to existing models
 - Create new models (Tip, Kudos, etc.)
 
 ### Step 5: Add Project Reference
 ```powershell
-# RockQ MAUI project references RockQ.Shared
-dotnet add RockQ/RockQ.csproj reference RockQ.Shared/RockQ.Shared.csproj
+# LoveQ MAUI project references LoveQ.Shared
+dotnet add LoveQ/LoveQ.csproj reference LoveQ.Shared/LoveQ.Shared.csproj
 ```
 
 ### Step 6: Create DbContext
-- Add EF Core packages to RockQ.Shared
-- Create RockQDbContext.cs
+- Add EF Core packages to LoveQ.Shared
+- Create LoveQDbContext.cs
 - Configure relationships, indexes, filters
 
 ### Step 7: Create Initial Migration
 ```powershell
-dotnet ef migrations add InitialCreate --project RockQ.Shared --startup-project RockQ
-dotnet ef database update --project RockQ.Shared --startup-project RockQ
+dotnet ef migrations add InitialCreate --project LoveQ.Shared --startup-project LoveQ
+dotnet ef database update --project LoveQ.Shared --startup-project LoveQ
 ```
 
 ---
@@ -1612,7 +1612,7 @@ dotnet ef database update --project RockQ.Shared --startup-project RockQ
 - [x] Seed data requirements clear
 - [x] Implementation roadmap created
 - [x] Git checkpoint ready
-- [x] Create RockQ.Shared project
+- [x] Create LoveQ.Shared project
 - [x] Move and update models
 - [x] Create DbContext
 - [x] Generate migration
@@ -1637,7 +1637,7 @@ dotnet ef database update --project RockQ.Shared --startup-project RockQ
 **Document Version:** 1.0  
 **Last Updated:** January 2025  
 **Status:** Ready for implementation  
-**Next Action:** Create RockQ.Shared project
+**Next Action:** Create LoveQ.Shared project
 
 ---
 

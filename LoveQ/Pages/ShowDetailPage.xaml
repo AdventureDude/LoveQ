@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:LoveQ.Shared.Models;assembly=LoveQ.Shared"
+             xmlns:pagemodels="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.ShowDetailPage"
+             x:DataType="pagemodels:ShowDetailPageModel"
+             Title="Show Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             IsVisible="{Binding IsLoading}"
+                             Color="{StaticResource Primary}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center" />
+
+            <!-- Event Details -->
+            <VerticalStackLayout Spacing="15" IsVisible="{Binding VenueEvent, Converter={StaticResource IsNotNullConverter}}">
+                
+                <!-- Event Name + Edit -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+                    <Label Grid.Column="0"
+                           Text="{Binding VenueEvent.Name}"
+                           FontSize="26" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="&#x270F; Edit"
+                            Command="{Binding EditShowCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontSize="12" CornerRadius="6"
+                            Padding="10,4" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Event Type Badge -->
+                <Border BackgroundColor="{StaticResource Secondary}"
+                        Padding="12,6"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16"
+                        HorizontalOptions="Center">
+                    <Label Text="{Binding VenueEvent.Type}"
+                           FontSize="14"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                </Border>
+
+                <!-- Date and Time -->
+                <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Event Date &amp; Time"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Label FontSize="14" TextColor="{StaticResource Gray600}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding VenueEvent.EventDate, StringFormat='{0:MMMM dd, yyyy}'}" />
+                                    <Span Text=" &#x2022; " />
+                                    <Span Text="{Binding TimeDisplay}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Venue Information -->
+                <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Timing"
+                               FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Avg Song Duration" FontSize="12"
+                                       TextColor="{StaticResource Gray500}" />
+                                <Label Text="{Binding AvgSongDurationDisplay}"
+                                       FontSize="16" FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Transition Time" FontSize="12"
+                                       TextColor="{StaticResource Gray500}" />
+                                <Label Text="{Binding TransitionTimeDisplay}"
+                                       FontSize="16" FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray900}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Venue Information -->
+                <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Venue"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Label Text="{Binding VenueEvent.Venue.Name}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}" />
+                        <Label FontSize="14" TextColor="{StaticResource Gray600}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding VenueEvent.Venue.Address}" />
+                                    <Span Text=", " />
+                                    <Span Text="{Binding VenueEvent.Venue.City}" />
+                                    <Span Text=", " />
+                                    <Span Text="{Binding VenueEvent.Venue.State}" />
+                                    <Span Text=" " />
+                                    <Span Text="{Binding VenueEvent.Venue.ZipCode}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Host Information -->
+                <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Host"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Label Text="{Binding VenueEvent.Host.DisplayName}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Description -->
+                <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}"
+                       IsVisible="{Binding VenueEvent.Description, Converter={StaticResource StringNotNullOrEmptyConverter}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Description"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}" />
+                        <Label Text="{Binding VenueEvent.Description}"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray600}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Performance Queue -->
+                <Border Padding="15"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeShape="RoundRectangle 8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Performance Queue"
+                                   FontSize="16" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}" />
+                            <Label FontSize="14" TextColor="{StaticResource Gray600}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding PerformanceCount}" />
+                                        <Span Text=" performances" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1"
+                                Text="View Queue"
+                                Command="{Binding ViewQueueCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                Padding="12,6"
+                                VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+                
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

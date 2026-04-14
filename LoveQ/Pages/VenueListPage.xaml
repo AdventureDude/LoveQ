@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:LoveQ.Shared.Models;assembly=LoveQ.Shared"
+             xmlns:pagemodels="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.VenueListPage"
+             x:DataType="pagemodels:VenueListPageModel"
+             Title="Venues">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="*,Auto"
+              Padding="16,8"
+              ColumnSpacing="8">
+            
+            <SearchBar Grid.Column="0"
+                       Placeholder="Search venues..."
+                       Text="{Binding SearchText}"
+                       VerticalOptions="Center" />
+            
+            <Button Grid.Column="1"
+                    Text="+ Add Venue"
+                    Command="{Binding AddVenueCommand}"
+                    VerticalOptions="Center"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White" />
+        </Grid>
+
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsLoading}"
+                     Command="{Binding RefreshCommand}">
+            
+            <CollectionView ItemsSource="{Binding Venues}"
+                            SelectionMode="Single"
+                            SelectionChangedCommand="{Binding VenueSelectedCommand}"
+                            SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
+                
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="40"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center">
+                        <Label Text="No venues found"
+                               FontSize="18"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{StaticResource Gray600}" />
+                        <Label Text="Tap Add Venue to create your first venue"
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{StaticResource Gray400}"
+                               Margin="0,8,0,0" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Venue">
+                        <Frame Margin="16,8"
+                               Padding="16"
+                               CornerRadius="8"
+                               HasShadow="True"
+                               BorderColor="{StaticResource Gray200}">
+                            
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="12"
+                                  RowSpacing="4">
+                                
+                                <Label Grid.Row="0" 
+                                       Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" />
+                                
+                                <Border Grid.Row="0"
+                                        Grid.Column="1"
+                                        BackgroundColor="{StaticResource Secondary}"
+                                        Padding="8,4"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12">
+                                    <Label Text="{Binding Type}"
+                                           FontSize="12"
+                                           TextColor="White"
+                                           VerticalOptions="Center" />
+                                </Border>
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Address}" />
+                                            <Span Text=", " />
+                                            <Span Text="{Binding City}" />
+                                            <Span Text=", " />
+                                            <Span Text="{Binding State}" />
+                                            <Span Text=" " />
+                                            <Span Text="{Binding ZipCode}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label Grid.Row="2"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Text="{Binding PhoneNumber}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray500}"
+                                       IsVisible="{Binding PhoneNumber, Converter={StaticResource StringNotNullOrEmptyConverter}}" />
+                                
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           Color="{StaticResource Primary}" />
+    </Grid>
+    
+</ContentPage>

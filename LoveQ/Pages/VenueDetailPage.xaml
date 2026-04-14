@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pageModels="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.VenueDetailPage"
+             x:DataType="pageModels:VenueDetailPageModel"
+             Title="{Binding Venue.Name}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Full-page loading overlay -->
+        <ActivityIndicator Grid.RowSpan="2"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           Color="{StaticResource Primary}" />
+
+        <!-- TOP: Venue info -->
+        <VerticalStackLayout Grid.Row="0"
+                             Padding="16,16,16,8"
+                             Spacing="12"
+                             IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}">
+
+            <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="{Binding Venue.Name}"
+                               FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center" />
+                        <Button Grid.Column="1"
+                                Text="&#x270F; Edit"
+                                Command="{Binding EditVenueCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                FontSize="12"
+                                CornerRadius="6"
+                                Padding="10,4"
+                                VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="{Binding Venue.Type}"
+                           FontSize="14" TextColor="{StaticResource Gray600}" />
+                    <Label Text="&#x1F374; Food Available"
+                           IsVisible="{Binding Venue.HasFood}"
+                           FontSize="13" TextColor="{StaticResource Primary}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Address" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}" />
+                    <Label FontSize="14" TextColor="{StaticResource Gray600}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding Venue.Address}" />
+                                <Span Text=", " />
+                                <Span Text="{Binding Venue.City}" />
+                                <Span Text=", " />
+                                <Span Text="{Binding Venue.State}" />
+                                <Span Text=" " />
+                                <Span Text="{Binding Venue.ZipCode}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label Text="{Binding Venue.PhoneNumber}"
+                           FontSize="14" TextColor="{StaticResource Gray500}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Social Media -->
+            <Frame Padding="15" CornerRadius="8" HasShadow="True" BorderColor="{StaticResource Gray200}"
+                   IsVisible="{Binding HasAnySocials}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Social Media" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}" />
+
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding ShowWebsite}">
+                        <Label Text="&#x1F310;" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding Venue.Socials.Website}" FontSize="14"
+                               TextColor="{StaticResource Primary}" TextDecorations="Underline"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenSocialLinkCommand}"
+                                                      CommandParameter="{Binding Venue.Socials.Website}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding ShowFacebook}">
+                        <Label Text="&#x1F4D8;" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding Venue.Socials.Facebook}" FontSize="14"
+                               TextColor="{StaticResource Primary}" TextDecorations="Underline"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenSocialLinkCommand}"
+                                                      CommandParameter="{Binding Venue.Socials.Facebook}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding ShowInstagram}">
+                        <Label Text="&#x1F4F7;" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding Venue.Socials.Instagram}" FontSize="14"
+                               TextColor="{StaticResource Primary}" TextDecorations="Underline"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenSocialLinkCommand}"
+                                                      CommandParameter="{Binding Venue.Socials.Instagram}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding ShowTwitter}">
+                        <Label Text="&#x1F426;" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding Venue.Socials.Twitter}" FontSize="14"
+                               TextColor="{StaticResource Primary}" TextDecorations="Underline"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenSocialLinkCommand}"
+                                                      CommandParameter="{Binding Venue.Socials.Twitter}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="8" IsVisible="{Binding ShowTikTok}">
+                        <Label Text="&#x1F3B5;" FontSize="14" VerticalOptions="Center" />
+                        <Label Text="{Binding Venue.Socials.TikTok}" FontSize="14"
+                               TextColor="{StaticResource Primary}" TextDecorations="Underline"
+                               VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenSocialLinkCommand}"
+                                                      CommandParameter="{Binding Venue.Socials.TikTok}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+
+        <!-- BOTTOM: Shows list -->
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,*"
+              IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}">
+
+            <!-- Section header + toggle -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="16,8,16,4">
+                <Label Grid.Column="0"
+                       Text="{Binding ShowsSectionTitle}"
+                       FontSize="16" FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="+ Add Show"
+                        Command="{Binding AddShowCommand}"
+                        FontSize="11" Padding="10,4"
+                        VerticalOptions="Center" />
+                <Button Grid.Column="2"
+                        Text="{Binding ShowsToggleLabel}"
+                        Command="{Binding ToggleOlderShowsCommand}"
+                        FontSize="11" Padding="10,4"
+                        VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Shows CollectionView -->
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding UpcomingShows}"
+                            Margin="16,0,16,16">
+                <CollectionView.EmptyView>
+                    <Label Text="No shows found for this period."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           Margin="0,32"
+                           FontSize="14"
+                           TextColor="{StaticResource Gray400}" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="pageModels:ShowSummary">
+                        <Frame Padding="12,10" Margin="0,4"
+                               CornerRadius="8" HasShadow="False"
+                               BorderColor="{StaticResource Gray200}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ShowSelectedCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                    <Label Text="{Binding Name}"
+                                           FontSize="15" FontAttributes="Bold"
+                                           TextColor="{StaticResource Gray900}" />
+                                    <Label Text="{Binding DateDisplay}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray600}" />
+                                    <Label Text="{Binding TimeDisplay}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray500}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="›"
+                                       FontSize="20"
+                                       TextColor="{StaticResource Gray400}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Shows-only loading overlay -->
+            <ActivityIndicator Grid.Row="1"
+                               IsRunning="{Binding IsLoadingShows}"
+                               IsVisible="{Binding IsLoadingShows}"
+                               Color="{StaticResource Primary}"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center" />
+
+        </Grid>
+    </Grid>
+</ContentPage>

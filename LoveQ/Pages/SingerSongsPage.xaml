@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pm="clr-namespace:LoveQ.PageModels"
+             x:Class="LoveQ.Pages.SingerSongsPage"
+             x:DataType="pm:SingerSongsPageModel"
+             Title="{Binding PageTitle}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ActivityIndicator Grid.RowSpan="2"
+                           IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource Primary}"
+                           VerticalOptions="Center" HorizontalOptions="Center" />
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="12"
+                                 IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}">
+
+                <!-- Empty state -->
+                <Label Text="No songs yet — tap &quot;+ Add Song&quot; below."
+                       IsVisible="{Binding HasNoSongs}"
+                       HorizontalOptions="Center" Margin="0,32"
+                       FontSize="14" TextColor="{StaticResource Gray400}" />
+
+                <!-- Song cards via BindableLayout -->
+                <VerticalStackLayout Spacing="12"
+                                     BindableLayout.ItemsSource="{Binding Songs}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="pm:SongItem">
+                            <Frame Padding="14" CornerRadius="8" HasShadow="True"
+                                   BorderColor="{StaticResource Gray200}">
+                                <Frame.Triggers>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding IsDirty}" Value="True">
+                                        <Setter Property="BorderColor" Value="{StaticResource Primary}" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+                                <VerticalStackLayout Spacing="10">
+
+                                    <!-- Header row: position + dirty indicator + reorder -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding SortOrder, StringFormat='#{0}'}"
+                                               FontSize="12" TextColor="{StaticResource Gray400}"
+                                               VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Text="● unsaved" FontSize="11"
+                                               TextColor="{StaticResource Primary}"
+                                               IsVisible="{Binding IsDirty}"
+                                               HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Button Grid.Column="2" Text="&#x25B2;" FontSize="13"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveSongUpCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="Transparent" TextColor="{StaticResource Primary}"
+                                                Padding="4" WidthRequest="36" HeightRequest="32" />
+                                        <Button Grid.Column="3" Text="&#x25BC;" FontSize="13"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MoveSongDownCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="Transparent" TextColor="{StaticResource Primary}"
+                                                Padding="4" WidthRequest="36" HeightRequest="32" />
+                                    </Grid>
+
+                                    <Entry Placeholder="Song Title"
+                                           Text="{Binding Title, Mode=TwoWay}" />
+
+                                    <Entry Placeholder="Original Artist (e.g. Adele, Journey...)"
+                                           Text="{Binding OriginalArtist, Mode=TwoWay}" />
+
+                                    <!-- Key + Tempo -->
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                            <Label Text="Key Adj." FontSize="12" FontAttributes="Bold" />
+                                            <HorizontalStackLayout Spacing="6">
+                                                <Button Text="&#x2212;" Command="{Binding DecrementKeyCommand}"
+                                                        WidthRequest="36" HeightRequest="36" Padding="0"
+                                                        FontSize="16" />
+                                                <Label Text="{Binding KeyModifier}"
+                                                       FontSize="16" FontAttributes="Bold"
+                                                       VerticalOptions="Center"
+                                                       MinimumWidthRequest="32" HorizontalTextAlignment="Center" />
+                                                <Button Text="+" Command="{Binding IncrementKeyCommand}"
+                                                        WidthRequest="36" HeightRequest="36" Padding="0"
+                                                        FontSize="16" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                            <Label Text="Tempo" FontSize="12" FontAttributes="Bold" />
+                                            <HorizontalStackLayout Spacing="6">
+                                                <Button Text="&#x2212;" Command="{Binding DecrementTempoCommand}"
+                                                        WidthRequest="36" HeightRequest="36" Padding="0"
+                                                        FontSize="16" />
+                                                <Label Text="{Binding TempoModifier, StringFormat='{0}%'}"
+                                                       FontSize="16" FontAttributes="Bold"
+                                                       VerticalOptions="Center"
+                                                       MinimumWidthRequest="52" HorizontalTextAlignment="Center" />
+                                                <Button Text="+" Command="{Binding IncrementTempoCommand}"
+                                                        WidthRequest="36" HeightRequest="36" Padding="0"
+                                                        FontSize="16" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <!-- Guests -->
+                                    <Label Text="Guest Singers" FontSize="12" FontAttributes="Bold"
+                                           TextColor="{StaticResource Gray600}" />
+
+                                    <VerticalStackLayout Spacing="4"
+                                                         BindableLayout.ItemsSource="{Binding Guests}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="pm:GuestSingerItem">
+                                                <HorizontalStackLayout Spacing="8">
+                                                    <Label Text="{Binding GuestName}"
+                                                           FontSize="13" VerticalOptions="Center" />
+                                                    <Button Text="&#x2715;"
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type Frame}}, Path=BindingContext.RemoveGuestCommand}"
+                                                            CommandParameter="{Binding .}"
+                                                            BackgroundColor="Transparent" TextColor="Red"
+                                                            Padding="2" WidthRequest="28" HeightRequest="28" />
+                                                </HorizontalStackLayout>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+
+                                    <Button Text="+ Add Guest"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AddGuestCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource Primary}"
+                                            HorizontalOptions="Start"
+                                            FontSize="12" Padding="0" />
+
+                                    <!-- Save / Delete row -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Button Grid.Column="0" Text="Delete"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteSongCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="Transparent" TextColor="Red"
+                                                FontSize="12" Padding="0" />
+                                        <Button Grid.Column="2" Text="&#x1F4BE; Save"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SaveSongCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="{StaticResource Primary}" TextColor="White"
+                                                FontSize="12" Padding="14,6" CornerRadius="6" />
+                                    </Grid>
+
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Pinned "Add Song" button -->
+        <Button Grid.Row="1"
+                Text="+ Add Song"
+                Command="{Binding AddNewSongCommand}"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="White"
+                Margin="16,8" HeightRequest="48"
+                IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+
+    </Grid>
+</ContentPage>

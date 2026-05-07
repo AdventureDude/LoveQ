@@ -43,6 +43,7 @@ public class Artist : BaseEntity
 	
 	public List<string> Pictures { get; set; } = [];
 	
+	public bool HasCustomStageName => !string.IsNullOrWhiteSpace(_stageName);
 	public string FullName => $"{FirstName} {LastName}".Trim();
 	public bool IsGuestArtist => UserID == null && AddedByUserID != null;
 	public bool HasPendingInvitation => !string.IsNullOrWhiteSpace(InvitationEmail) && InvitationSentAt != null && ClaimedAt == null;

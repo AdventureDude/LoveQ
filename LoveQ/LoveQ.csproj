@@ -104,6 +104,9 @@
 	  <MauiXaml Update="Pages\ShowQueuePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\SingerSongsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\VenueDetailPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -115,8 +118,7 @@
 	    <CodeSignPwd>$(LOVEQ_CERT_PWD)</CodeSignPwd>
 	</PropertyGroup>
 
-	<Target Name="AuthenticodeSign" AfterTargets="Build"
-	        Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' AND Exists('$(CodeSignCert)') AND '$(CodeSignPwd)' != ''">
+	<Target Name="AuthenticodeSign" AfterTargets="Build" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' AND Exists('$(CodeSignCert)') AND '$(CodeSignPwd)' != ''">
 	    <Exec Command="signtool sign /fd SHA256 /f &quot;$(CodeSignCert)&quot; /p $(CodeSignPwd) /t http://timestamp.digicert.com &quot;$(TargetDir)$(AssemblyName).dll&quot; &quot;$(TargetDir)$(AssemblyName).exe&quot;" />
 	</Target>
 

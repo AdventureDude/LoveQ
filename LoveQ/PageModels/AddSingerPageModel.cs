@@ -28,7 +28,7 @@ public partial class AddSingerPageModel : ObservableObject, IQueryAttributable
     [ObservableProperty] private int _keyModifier;
     [ObservableProperty] private int _tempoModifier = 100;
 
-    public bool CanAdd => SelectedSinger != null && !string.IsNullOrWhiteSpace(SongTitle);
+    public bool CanAdd => SelectedSinger != null;
 
     public AddSingerPageModel(IDbContextFactory<LoveQDbContext> dbFactory)
     {
@@ -45,23 +45,30 @@ public partial class AddSingerPageModel : ObservableObject, IQueryAttributable
     [RelayCommand]
     private async Task LoadSingersAsync()
     {
-        await using var db = await _dbFactory.CreateDbContextAsync();
-        var artists = await db.Artists
-            .Where(a => a.IsActive)
-            .OrderBy(a => a.FirstName)
-            .ToListAsync();
-
-        _allSingers = artists.Select(a => new SingerOption
+        try
         {
-            Id = a.ID,
-            DisplayName = !string.IsNullOrEmpty(a.StageName)
-                ? $"{a.StageName} ({a.FirstName} {a.LastName})"
-                : $"{a.FirstName} {a.LastName}",
-            StarPerformances  = a.StarPerformances,
-            GuestPerformances = a.GuestPerformances
-        }).ToList();
+            await using var db = await _dbFactory.CreateDbContextAsync();
+            var artists = await db.Artists
+                .Where(a => a.IsActive)
+                .OrderBy(a => a.FirstName).ThenBy(a => a.LastName)
+                .ToListAsync();
 
-        FilteredSingers = new ObservableCollection<SingerOption>(_allSingers);
+            _allSingers = artists.Select(a => new SingerOption
+            {
+                Id = a.ID,
+                DisplayName = a.HasCustomStageName
+                    ? $"{a.StageName} ({a.FullName})"
+                    : a.FullName,
+                StarPerformances  = a.StarPerformances,
+                GuestPerformances = a.GuestPerformances
+            }).ToList();
+
+            FilteredSingers = new ObservableCollection<SingerOption>(_allSingers);
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlertAsync("Error", $"Failed to load singers: {ex.Message}", "OK");
+        }
     }
 
     [RelayCommand]
@@ -81,8 +88,17 @@ public partial class AddSingerPageModel : ObservableObject, IQueryAttributable
     }
 
     partial void OnSingerSearchChanged(string value) => SearchSingersCommand.Execute(null);
-    partial void OnSelectedSingerChanged(SingerOption? value) => OnPropertyChanged(nameof(CanAdd));
-    partial void OnSongTitleChanged(string value) => OnPropertyChanged(nameof(CanAdd));
+    partial void OnSelectedSingerChanged(SingerOption? value)
+    {
+        OnPropertyChanged(nameof(CanAdd));
+        AddToQueueCommand.NotifyCanExecuteChanged();
+    }
+
+    partial void OnSongTitleChanged(string value)
+    {
+        OnPropertyChanged(nameof(CanAdd));
+        AddToQueueCommand.NotifyCanExecuteChanged();
+    }
 
     [RelayCommand]
     private void IncrementKey() => KeyModifier++;
@@ -130,36 +146,40 @@ public partial class AddSingerPageModel : ObservableObject, IQueryAttributable
         {
             await using var db = await _dbFactory.CreateDbContextAsync();
 
-            var sortOrder = await db.StarQueues
-                .Where(q => q.VenueEventID == _eventId && q.IsActive)
-                .CountAsync();
-
-            var performance = new LoveQ.Shared.Models.Performance
+            // Always create a new Performance entry for the song
+            db.Performances.Add(new LoveQ.Shared.Models.Performance
             {
                 VenueEventID = _eventId,
-                StarID = SelectedSinger!.Id,
-                Title = SongTitle,
+                StarID       = SelectedSinger!.Id,
+                Title        = SongTitle,
                 OriginalArtist = OriginalArtist,
-                KeyModifier = KeyModifier,
+                KeyModifier  = KeyModifier,
                 TempoModifier = TempoModifier,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-            db.Performances.Add(performance);
-            await db.SaveChangesAsync();
+                CreatedAt    = DateTime.UtcNow,
+                UpdatedAt    = DateTime.UtcNow
+            });
 
-            var queueEntry = new LoveQ.Shared.Models.StarQueue
+            // Only add to the singer queue if they aren't already in it
+            bool alreadyQueued = await db.StarQueues
+                .AnyAsync(q => q.VenueEventID == _eventId && q.ArtistID == SelectedSinger.Id && q.IsActive);
+
+            if (!alreadyQueued)
             {
-                VenueEventID = _eventId,
-                ArtistID = SelectedSinger.Id,
-                SortOrder = sortOrder,
-                IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-            db.StarQueues.Add(queueEntry);
-            await db.SaveChangesAsync();
+                int sortOrder = await db.StarQueues
+                    .CountAsync(q => q.VenueEventID == _eventId && q.IsActive);
 
+                db.StarQueues.Add(new LoveQ.Shared.Models.StarQueue
+                {
+                    VenueEventID = _eventId,
+                    ArtistID     = SelectedSinger.Id,
+                    SortOrder    = sortOrder,
+                    IsActive     = true,
+                    CreatedAt    = DateTime.UtcNow,
+                    UpdatedAt    = DateTime.UtcNow
+                });
+            }
+
+            await db.SaveChangesAsync();
             await Shell.Current.GoToAsync("..");
         }
         catch (Exception ex)

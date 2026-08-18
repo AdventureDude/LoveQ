@@ -36,6 +36,7 @@ public class LoveQDbContext : DbContext
 	
 	// Photos
 	public DbSet<PerformancePhoto> PerformancePhotos { get; set; }
+	public DbSet<PerformanceRecording> PerformanceRecordings { get; set; }
 
 	public LoveQDbContext(DbContextOptions<LoveQDbContext> options) : base(options)
 	{

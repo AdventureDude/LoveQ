@@ -83,6 +83,6 @@ public static class MauiProgram
 		builder.Services.AddTransientWithShellRoute<ShowQueuePage, ShowQueuePageModel>("showqueue");
 		builder.Services.AddTransientWithShellRoute<AddSingerPage, AddSingerPageModel>("addsinger");
 		builder.Services.AddTransientWithShellRoute<SingerSongsPage, SingerSongsPageModel>("singersongs");
-        return builder.Build();
+		return builder.Build();
 	}
 }
